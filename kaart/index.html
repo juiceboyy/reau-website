@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reau | Live Akoestische Pop &amp; Soul - Ro Halfhide</title>
-    <meta name="description" content="Landingspagina voor de fotokaart van Reau (Ro Halfhide). Bekijk live video's, neem direct contact op via WhatsApp of ontdek de volledige website.">
+    <meta name="description" content="Landingspagina voor de fotokaart van Ro Halfhide (Reau). Bekijk live video's, neem direct contact op via WhatsApp of ontdek meer werk zoals producing en dagbesteding.">
     <meta property="og:title" content="Reau - Live Akoestische Pop &amp; Soul">
     <meta property="og:description" content="Muziek als ontmoeting. Bekijk live video's, neem direct contact op of bezoek de website.">
     <meta property="og:image" content="/assets/images/fotokaart-reau.jpg">
@@ -36,7 +36,9 @@
             }
         };
     </script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script type="module" src="/kaart/kaart.js"></script>
+    <script type="module" src="/js/newsletter-page-init.js"></script>
 </head>
 
 <body class="relative bg-[#0C0C0C] text-[#FDFBF7] font-sans antialiased selection:bg-[#C86D51] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
@@ -65,19 +67,13 @@
     </header>
 
     <!-- Frosted Glass Smartlink Container -->
-    <main class="relative z-10 max-w-md mx-auto w-full px-4 py-6 sm:py-10 flex-1">
-        <div class="bg-[#141414]/75 backdrop-blur-2xl rounded-3xl shadow-[0_0_0_1px_rgba(255,255,255,0.12)] p-5 sm:p-7 space-y-6">
+    <main class="relative z-10 max-w-md mx-auto w-full px-4 py-4 sm:py-8 flex-1">
+        <div class="bg-[#141414]/75 backdrop-blur-2xl rounded-3xl shadow-[0_0_0_1px_rgba(255,255,255,0.12)] p-4 sm:p-6 space-y-5">
 
             <!-- 1. Scherpe Fotokaart Cover Header (1:1 Herkenbaarheid met de kaart) -->
-            <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-[0_0_0_1px_rgba(255,255,255,0.15)] bg-black/40">
-                <img src="/assets/images/fotokaart-reau.jpg" alt="Reau - Ro Halfhide" class="w-full h-full object-cover object-top">
+            <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-[0_0_0_1px_rgba(255,255,255,0.15)] bg-black/40">
+                <img src="/assets/images/fotokaart-reau.jpg" alt="Reau - Ro Halfhide" class="w-full h-full object-cover object-[50%_14%]">
                 <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent via-40% to-transparent pointer-events-none"></div>
-                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between pointer-events-none">
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/65 backdrop-blur-md text-[11px] font-mono text-white/90 shadow-[0_0_0_1px_rgba(255,255,255,0.15)]">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#C86D51] animate-pulse"></span>
-                        Live Muziek &bull; Boekingen
-                    </span>
-                </div>
             </div>
 
             <!-- Card Header: Identiteit & Payoff -->
@@ -102,7 +98,7 @@
                         <i data-lucide="share-2" class="w-3 h-3 text-[#C86D51]"></i>
                         <span>Deel link</span>
                     </button>
-                    <a href="https://wa.me/31628884143?text=Hallo%20Ro!%20Ik%20heb%20je%20kaart%20ontvangen%20en%20ik%20heb%20interesse%20in%20een%20optreden%20van%20Reau."
+                    <a href="https://wa.me/31628884143?text=Hallo%20Ro!%20Ik%20heb%20je%20kaart%20ontvangen%20en%20wil%20graag%20even%20contact."
                        target="_blank" rel="noopener noreferrer"
                        class="h-8 px-3.5 rounded-full bg-white/5 hover:bg-white/10 text-neutral-300 hover:text-white text-xs font-mono uppercase tracking-wider flex items-center gap-1.5 shadow-[0_0_0_1px_rgba(255,255,255,0.08)] transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
                         <svg class="w-3.5 h-3.5 fill-[#25D366]" viewBox="0 0 24 24"><path d="M.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24z"/></svg>
@@ -111,7 +107,39 @@
                 </div>
             </div>
 
-            <!-- 2. Live Video Preview (Draait direct geluidloos zoals op main website) -->
+            <!-- 2. Meer van Ro (Direct boven de fold, 2 compacte tegels naast elkaar) -->
+            <div class="space-y-2">
+                <h2 class="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-400 text-center">Meer van Ro</h2>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <a href="https://rohalfhide.com/producer/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="flex flex-col justify-between gap-2 p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] shadow-[0_0_0_1px_rgba(255,255,255,0.08)] hover:shadow-[0_0_0_1px_rgba(255,255,255,0.16)] transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                        <div class="flex items-center justify-between">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#C86D51]"></i>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-neutral-500 group-hover:text-white transition"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-medium text-white text-xs sm:text-sm leading-snug">Producing &amp; Songwriting</div>
+                            <div class="text-[11px] text-neutral-400 truncate mt-0.5">rohalfhide.com</div>
+                        </div>
+                    </a>
+
+                    <a href="https://wimpieendedominos.nl/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="flex flex-col justify-between gap-2 p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] shadow-[0_0_0_1px_rgba(255,255,255,0.08)] hover:shadow-[0_0_0_1px_rgba(255,255,255,0.16)] transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                        <div class="flex items-center justify-between">
+                            <i data-lucide="music" class="w-4 h-4 text-[#C86D51]"></i>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-neutral-500 group-hover:text-white transition"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-medium text-white text-xs sm:text-sm leading-snug">Dagbesteding</div>
+                            <div class="text-[11px] text-neutral-400 truncate mt-0.5">Wimpie en de Domino's</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. Live Video Preview (Draait direct geluidloos zoals op main website) -->
             <div class="space-y-2 pt-1">
                 <div id="video-preview-trigger"
                      role="button"
@@ -141,11 +169,11 @@
                 </p>
             </div>
 
-            <!-- 3. De Doelgerichte Actieknoppen (Mobiel-eerst) -->
+            <!-- 4. De Doelgerichte Actieknoppen (Mobiel-eerst) -->
             <div class="space-y-2.5 pt-1">
 
                 <!-- 1. Direct contact via WhatsApp -->
-                <a href="https://wa.me/31628884143?text=Hallo%20Ro!%20Ik%20heb%20je%20kaart%20ontvangen%20en%20ik%20heb%20interesse%20in%20een%20optreden%20van%20Reau."
+                <a href="https://wa.me/31628884143?text=Hallo%20Ro!%20Ik%20heb%20je%20kaart%20ontvangen%20en%20wil%20graag%20even%20contact."
                    target="_blank" rel="noopener noreferrer"
                    class="flex items-center justify-between p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] shadow-[0_0_0_1px_rgba(255,255,255,0.06)] hover:shadow-[0_0_0_1px_rgba(255,255,255,0.14)] transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
                     <div class="flex items-center gap-3">
@@ -154,7 +182,7 @@
                         </div>
                         <div class="text-left">
                             <div class="font-medium text-white text-sm">Direct via WhatsApp</div>
-                            <div class="text-xs text-neutral-400 font-normal">Boeking &amp; beschikbaarheid aanvragen</div>
+                            <div class="text-xs text-neutral-400 font-normal">Boekingen, samenwerking &amp; vragen</div>
                         </div>
                     </div>
                     <span class="h-8 px-3.5 rounded-full bg-white/10 group-hover:bg-[#25D366] text-neutral-200 group-hover:text-black text-xs font-mono uppercase tracking-wider flex items-center justify-center transition shadow-[0_0_0_1px_rgba(255,255,255,0.1)] group-hover:shadow-none">
@@ -197,6 +225,36 @@
                     </span>
                 </a>
 
+            </div>
+
+            <!-- 5. Compacte B2B Seizoensupdates kaart -->
+            <div class="rounded-2xl bg-white/[0.04] shadow-[0_0_0_1px_rgba(255,255,255,0.08)] p-4 space-y-3" data-newsletter-scope>
+                <div>
+                    <h2 class="text-sm font-medium text-white">Updates voor boekers &amp; events</h2>
+                    <p class="text-xs text-neutral-400 mt-0.5 leading-relaxed">Max. 4x per jaar beschikbaarheid en nieuwe live formats.</p>
+                </div>
+                <div data-newsletter-success class="hidden rounded-xl bg-white/[0.06] p-3 text-xs text-neutral-200 leading-relaxed">
+                    <span data-newsletter-success-message>Bedankt voor je aanmelding.</span>
+                </div>
+                <form data-newsletter-form data-source="kaart" data-turnstile-theme="dark" class="space-y-2.5" novalidate>
+                    <input type="hidden" name="source" value="kaart">
+                    <div style="display: none !important; position: absolute; left: -9999px;" aria-hidden="true">
+                        <input type="text" name="bot-field" tabindex="-1" autocomplete="off">
+                        <input type="text" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+                    <input type="email" name="email" required placeholder="E-mailadres *" autocomplete="email" aria-label="E-mailadres" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white placeholder:text-neutral-500 text-xs focus:border-[#C86D51] focus:outline-none">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" name="first_name" placeholder="Voornaam" autocomplete="given-name" aria-label="Voornaam" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-white placeholder:text-neutral-500 text-xs focus:border-[#C86D51] focus:outline-none">
+                        <input type="text" name="organization" placeholder="Organisatie" autocomplete="organization" aria-label="Organisatie" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-white placeholder:text-neutral-500 text-xs focus:border-[#C86D51] focus:outline-none">
+                    </div>
+                    <div data-turnstile-wrapper class="hidden"><div data-turnstile-container></div></div>
+                    <p data-newsletter-error role="alert" class="hidden text-[11px] text-red-200 bg-red-950/60 border border-red-400/30 rounded-lg px-3 py-1.5"></p>
+                    <button type="submit" data-submit-btn class="w-full py-2.5 rounded-xl bg-[#C86D51] hover:bg-[#B35E43] text-white text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2 transition">
+                        <span data-submit-spinner class="hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                        <span data-submit-text>Aanmelden</span>
+                    </button>
+                    <p class="text-[11px] text-neutral-500 text-center">Geen spam, direct afmelden. <a href="/privacy" class="underline hover:text-neutral-300">Privacy</a></p>
+                </form>
             </div>
 
             <!-- Direct Contact Footer Strip -->

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="nl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reau Updates | Seizoensupdates voor boekers en organisatoren</title>
+  <meta name="description" content="Meld je aan voor Reau Updates: maximaal vier keer per jaar beschikbaarheid, nieuwe live formats en recent beeldmateriaal voor boekers, programmeurs en eventplanners.">
+  <meta property="og:title" content="Reau Updates | Voor boekers en organisatoren">
+  <meta property="og:description" content="Maximaal vier keer per jaar beschikbaarheid, nieuwe live formats en beeldmateriaal van Reau (Ro Halfhide).">
+  <meta property="og:image" content="/assets/images/reau-lowres.jpg">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#FDFBF7',
+            'canvas-alt': '#F5EFE6',
+            espresso: '#251D1A',
+            'espresso-muted': '#6B6059',
+            terracotta: '#C86D51',
+            'terracotta-dark': '#B3583C',
+            sand: '#EAE1D2',
+            olive: '#5C634F'
+          },
+          fontFamily: {
+            serif: ['DM Serif Display', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16x16.png">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/apple-touch-icon.png">
+</head>
+<body class="bg-canvas text-espresso font-sans antialiased selection:bg-terracotta/20 selection:text-terracotta-dark min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 glass-nav">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-3 group focus:outline-none">
+        <img src="/assets/images/reau-logo.png" alt="Reau" class="h-8 sm:h-9 w-auto object-contain transition-transform group-hover:scale-105">
+      </a>
+
+      <a href="/" class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-espresso/15 bg-white/80 hover:bg-terracotta hover:text-white hover:border-terracotta text-espresso text-xs font-semibold tracking-wide transition-all shadow-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+        Terug naar website
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-grow pt-24 sm:pt-32 pb-16 px-4 sm:px-6 lg:px-8 bg-warm-top">
+    <div class="max-w-xl mx-auto space-y-8" data-newsletter-scope>
+
+      <div class="text-center space-y-3">
+        <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl text-espresso tracking-tight">
+          Reau Updates
+        </h1>
+        <p class="text-espresso-muted text-sm sm:text-base leading-relaxed max-w-md mx-auto">
+          Voor boekers, programmeurs en zakelijke eventplanners. Maximaal vier keer per jaar (eens per seizoen) een kort bericht zonder ruis.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 sm:p-10 border border-espresso/10 shadow-xl space-y-6">
+        <ul class="space-y-2 text-xs sm:text-sm text-espresso-muted border-b border-espresso/10 pb-5">
+          <li>- Beschikbaarheid voor het komende seizoen (borrels, diners, events en podia)</li>
+          <li>- Overzicht van live formats: Solo (Reau) en Reau XL (Duo en Trio)</li>
+          <li>- Nieuw live beeldmateriaal en bijgewerkte perskit</li>
+        </ul>
+
+        <div data-newsletter-success class="hidden rounded-2xl bg-canvas-alt border border-espresso/10 p-6 space-y-3">
+          <h2 class="font-serif text-2xl text-espresso">Aanmelding verwerkt</h2>
+          <p data-newsletter-success-message class="text-sm text-espresso-muted leading-relaxed">
+            Bedankt voor je aanmelding. Je ontvangt zo een bevestiging per e-mail.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-3">
+            <a href="/" class="btn-terracotta px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider">Naar website</a>
+            <a href="/pers.html" class="btn-secondary px-5 py-2.5 rounded-full text-xs font-semibold">Bekijk media kit</a>
+          </div>
+        </div>
+
+        <form data-newsletter-form data-source="updates" data-turnstile-theme="light" class="space-y-4" novalidate>
+          <input type="hidden" name="source" value="updates">
+
+          <div style="display: none !important; position: absolute; left: -9999px;" aria-hidden="true">
+            <label>Laat dit veld leeg: <input type="text" name="bot-field" tabindex="-1" autocomplete="off"></label>
+            <label>Website: <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <div>
+            <label for="page-updates-email" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-2">
+              E-mailadres *
+            </label>
+            <input
+              type="email"
+              id="page-updates-email"
+              name="email"
+              required
+              placeholder="naam@organisatie.nl"
+              autocomplete="email"
+              class="w-full px-4 py-3 rounded-xl border border-espresso/15 bg-canvas focus:bg-white text-espresso placeholder:text-espresso-muted/50 text-sm transition-all"
+            >
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="page-updates-first-name" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-2">
+                Voornaam
+              </label>
+              <input
+                type="text"
+                id="page-updates-first-name"
+                name="first_name"
+                placeholder="Optioneel"
+                autocomplete="given-name"
+                class="w-full px-4 py-3 rounded-xl border border-espresso/15 bg-canvas focus:bg-white text-espresso placeholder:text-espresso-muted/50 text-sm transition-all"
+              >
+            </div>
+            <div>
+              <label for="page-updates-organization" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-2">
+                Organisatie of locatie
+              </label>
+              <input
+                type="text"
+                id="page-updates-organization"
+                name="organization"
+                placeholder="Optioneel"
+                autocomplete="organization"
+                class="w-full px-4 py-3 rounded-xl border border-espresso/15 bg-canvas focus:bg-white text-espresso placeholder:text-espresso-muted/50 text-sm transition-all"
+              >
+            </div>
+          </div>
+
+          <div data-turnstile-wrapper class="hidden">
+            <div data-turnstile-container></div>
+          </div>
+
+          <p data-newsletter-error role="alert" class="hidden text-xs sm:text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2.5"></p>
+
+          <button
+            type="submit"
+            data-submit-btn
+            class="btn-terracotta w-full py-3.5 rounded-full font-semibold text-xs uppercase tracking-wider inline-flex items-center justify-center gap-2"
+          >
+            <span data-submit-spinner class="hidden w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+            <span data-submit-text>Aanmelden voor Reau Updates</span>
+          </button>
+
+          <p class="text-xs text-espresso-muted text-center leading-relaxed pt-1">
+            Geen spam. Afmelden kan direct via elke mail. Lees het
+            <a href="/privacy" class="underline underline-offset-2 hover:text-terracotta transition-colors">privacybeleid</a>.
+          </p>
+        </form>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-espresso-muted">
+        <a href="/" class="hover:text-terracotta transition-colors">Website &amp; live video's</a>
+        <span class="text-espresso/25" aria-hidden="true">&bull;</span>
+        <a href="/pers.html" class="hover:text-terracotta transition-colors">Persfoto's &amp; media kit</a>
+        <span class="text-espresso/25" aria-hidden="true">&bull;</span>
+        <a href="/#contact" class="hover:text-terracotta transition-colors">Direct een datum checken</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-espresso/10 bg-canvas-alt py-8 text-center text-xs text-espresso-muted">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>&copy; <span id="current-year">2026</span> Reau (Ro Halfhide). Alle rechten voorbehouden.</p>
+      <div class="flex items-center gap-6">
+        <a href="/" class="hover:text-terracotta transition-colors">Home</a>
+        <a href="/pers.html" class="hover:text-terracotta transition-colors">Pers</a>
+        <a href="/privacy" class="hover:text-terracotta transition-colors">Privacy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/newsletter-page-init.js"></script>
+  <script>
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) {
+      yearEl.textContent = new Date().getFullYear();
+    }
+  </script>
+</body>
+</html>

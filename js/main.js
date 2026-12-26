@@ -9,11 +9,13 @@ import { renderWallOfFame } from './components/wall-of-fame.js';
 import { renderRepertoire } from './components/repertoire.js';
 import { renderLiveFormats } from './components/live-formats.js';
 import { renderContact } from './components/contact.js';
+import { renderNewsletterSection } from './components/newsletter-section.js';
 
 import { initNavigation } from './navigation.js';
 import { initRepertoireTabs } from './repertoire-tabs.js';
 import { initLiveFormatsSelector } from './live-formats-selector.js';
 import { initContactForm } from './contact-form.js';
+import { initNewsletterForms } from './newsletter-form.js';
 
 function init() {
   // 1. Render all modular section views
@@ -23,12 +25,14 @@ function init() {
   renderRepertoire(document.getElementById('repertoire'));
   renderLiveFormats(document.getElementById('live'));
   renderContact(document.getElementById('contact'));
+  renderNewsletterSection(document.getElementById('updates'));
 
   // 2. Initialize interactive controllers
   initNavigation();
   initRepertoireTabs();
   initLiveFormatsSelector();
   initContactForm();
+  initNewsletterForms();
 
   // 3. Dynamic current year in footer
   const yearEl = document.getElementById('current-year');

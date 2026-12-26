@@ -163,6 +163,43 @@ function validateMessage(message) {
   return { valid: true };
 }
 
+const ALLOWED_NEWSLETTER_SOURCES = new Set(['website', 'boeking', 'perskit', 'kaart', 'updates']);
+
+function validateOptionalName(name) {
+  if (name === undefined || name === null || (typeof name === 'string' && name.trim() === '')) {
+    return { valid: true };
+  }
+  return validateName(name);
+}
+
+function validateOrganization(org) {
+  if (org === undefined || org === null) return { valid: true };
+  if (typeof org !== 'string') {
+    return { valid: false, error: 'Vul een geldige organisatie of locatie in.' };
+  }
+  const trimmed = org.trim();
+  if (trimmed === '') return { valid: true };
+  if (trimmed.length > 100) {
+    return { valid: false, error: 'Organisatie of locatie is te lang (maximaal 100 tekens).' };
+  }
+  if (/https?:\/\/|www\.|\.ru\b|\.cn\b|\.xyz\b/i.test(trimmed)) {
+    return { valid: false, error: 'Vul een geldige organisatie of locatie in zonder links.' };
+  }
+  if (/[<>]/.test(trimmed)) {
+    return { valid: false, error: 'Organisatie of locatie bevat ongeldige tekens.' };
+  }
+  if (isGibberishOrBotString(trimmed, 26)) {
+    return { valid: false, error: 'Vul een geldige organisatie of locatie in.' };
+  }
+  return { valid: true };
+}
+
+function normalizeSource(source) {
+  if (typeof source !== 'string') return 'website';
+  const normalized = source.trim().toLowerCase();
+  return ALLOWED_NEWSLETTER_SOURCES.has(normalized) ? normalized : 'website';
+}
+
 function isSubmissionTooFast(fillTimeMs) {
   return typeof fillTimeMs === 'number' && fillTimeMs > 0 && fillTimeMs < 1500;
 }
@@ -204,6 +241,9 @@ module.exports = {
   isHoneypotTriggered,
   isGibberishOrBotString,
   validateName,
+  validateOptionalName,
+  validateOrganization,
+  normalizeSource,
   validateEmail,
   validateEventDate,
   validateLocation,
