@@ -5,7 +5,6 @@
  * Hardened with honeypot traps, Cloudflare Turnstile verification, rate limiting, and strict input validation.
  */
 
-const querystring = require('querystring');
 const {
   isHoneypotTriggered,
   validateName,
@@ -20,64 +19,24 @@ const {
 
 const { checkRateLimit } = require('./utils/rate-limiter');
 const { getArtistEmailHtml, getClientEmailHtml } = require('./utils/email-templates');
-
-function parseRequestBody(event) {
-  let rawBody = event.body || '';
-  if (event.isBase64Encoded && rawBody) {
-    rawBody = Buffer.from(rawBody, 'base64').toString('utf8');
-  }
-
-  const contentType = (event.headers && (event.headers['content-type'] || event.headers['Content-Type'])) || '';
-  if (contentType.includes('application/x-www-form-urlencoded')) {
-    return querystring.parse(rawBody);
-  }
-
-  try {
-    return JSON.parse(rawBody || '{}');
-  } catch (e) {
-    return querystring.parse(rawBody);
-  }
-}
-
-function getClientIp(event) {
-  if (!event || !event.headers) return undefined;
-  return (
-    event.headers['x-nf-client-connection-ip'] ||
-    event.headers['client-ip'] ||
-    (event.headers['x-forwarded-for'] ? event.headers['x-forwarded-for'].split(',')[0].trim() : undefined)
-  );
-}
+const { parseRequestBody, getClientIp, jsonResponse } = require('./utils/request-helpers');
+const { parseBrevoListId, upsertBrevoContact } = require('./utils/brevo-contacts');
 
 exports.handler = async (event) => {
-  const headers = {
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Content-Type': 'application/json'
-  };
-
   if (event.httpMethod === 'OPTIONS') {
-    return { statusCode: 200, headers, body: JSON.stringify({ ok: true }) };
+    return jsonResponse(200, { ok: true });
   }
 
   // Provide public configuration (Turnstile site key) to client dynamically
   if (event.httpMethod === 'GET') {
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({
-        turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || '',
-        isTurnstileActive: Boolean(process.env.TURNSTILE_SITE_KEY && process.env.TURNSTILE_SECRET_KEY)
-      })
-    };
+    return jsonResponse(200, {
+      turnstileSiteKey: process.env.TURNSTILE_SITE_KEY || '',
+      isTurnstileActive: Boolean(process.env.TURNSTILE_SITE_KEY && process.env.TURNSTILE_SECRET_KEY)
+    });
   }
 
   if (event.httpMethod !== 'POST') {
-    return {
-      statusCode: 405,
-      headers,
-      body: JSON.stringify({ error: 'Method Not Allowed' })
-    };
+    return jsonResponse(405, { error: 'Method Not Allowed' });
   }
 
   try {
@@ -87,27 +46,19 @@ exports.handler = async (event) => {
     // 1. Honeypot check - Trap bots silently without sending emails
     if (isHoneypotTriggered(data)) {
       console.warn('[SECURITY] Bot submission trapped by honeypot. Request dropped.');
-      return {
-        statusCode: 200,
-        headers,
-        body: JSON.stringify({
-          success: true,
-          message: 'Aanvraag succesvol ontvangen.'
-        })
-      };
+      return jsonResponse(200, {
+        success: true,
+        message: 'Aanvraag succesvol ontvangen.'
+      });
     }
 
     // 2. Velocity check - Bot fill speed anomaly (< 1500ms)
     if (isSubmissionTooFast(data.fill_time_ms)) {
       console.warn('[SECURITY] Bot submission trapped by velocity guard. Request dropped.');
-      return {
-        statusCode: 200,
-        headers,
-        body: JSON.stringify({
-          success: true,
-          message: 'Aanvraag succesvol ontvangen.'
-        })
-      };
+      return jsonResponse(200, {
+        success: true,
+        message: 'Aanvraag succesvol ontvangen.'
+      });
     }
 
     const {
@@ -121,63 +72,50 @@ exports.handler = async (event) => {
       sets = '3 uur',
       message = '',
       gekozen_configuratie = '',
+      newsletter_opt_in = false,
       cf_turnstile_response,
       turnstile_token
     } = data;
 
+    const newsletterOptIn =
+      newsletter_opt_in === true ||
+      newsletter_opt_in === 'true' ||
+      newsletter_opt_in === 'on' ||
+      newsletter_opt_in === '1';
+
     // 3. Rate limiting check
     const rateCheck = checkRateLimit(clientIp, email);
     if (!rateCheck.allowed) {
-      return {
-        statusCode: rateCheck.status || 429,
-        headers,
-        body: JSON.stringify({ error: rateCheck.error })
-      };
+      return jsonResponse(rateCheck.status || 429, { error: rateCheck.error });
     }
 
     // 4. Strict input validations
     const nameCheck = validateName(name);
-    if (!nameCheck.valid) {
-      return { statusCode: 400, headers, body: JSON.stringify({ error: nameCheck.error }) };
-    }
+    if (!nameCheck.valid) return jsonResponse(400, { error: nameCheck.error });
 
     const emailCheck = validateEmail(email);
-    if (!emailCheck.valid) {
-      return { statusCode: 400, headers, body: JSON.stringify({ error: emailCheck.error }) };
-    }
+    if (!emailCheck.valid) return jsonResponse(400, { error: emailCheck.error });
 
     const dateCheck = validateEventDate(event_date);
-    if (!dateCheck.valid) {
-      return { statusCode: 400, headers, body: JSON.stringify({ error: dateCheck.error }) };
-    }
+    if (!dateCheck.valid) return jsonResponse(400, { error: dateCheck.error });
 
     const locationCheck = validateLocation(location);
-    if (!locationCheck.valid) {
-      return { statusCode: 400, headers, body: JSON.stringify({ error: locationCheck.error }) };
-    }
+    if (!locationCheck.valid) return jsonResponse(400, { error: locationCheck.error });
 
     const phoneCheck = validatePhone(phone);
-    if (!phoneCheck.valid) {
-      return { statusCode: 400, headers, body: JSON.stringify({ error: phoneCheck.error }) };
-    }
+    if (!phoneCheck.valid) return jsonResponse(400, { error: phoneCheck.error });
 
     const messageCheck = validateMessage(message);
-    if (!messageCheck.valid) {
-      return { statusCode: 400, headers, body: JSON.stringify({ error: messageCheck.error }) };
-    }
+    if (!messageCheck.valid) return jsonResponse(400, { error: messageCheck.error });
 
     // 5. Cloudflare Turnstile verification
     const token = cf_turnstile_response || turnstile_token || data['cf-turnstile-response'];
     const turnstileResult = await verifyTurnstileToken(token, clientIp);
     if (!turnstileResult.success) {
       console.warn('[SECURITY] Turnstile verification failed:', turnstileResult['error-codes'] || turnstileResult.error);
-      return {
-        statusCode: 400,
-        headers,
-        body: JSON.stringify({
-          error: 'Beveiligingscontrole mislukt. Vernieuw de pagina en probeer het opnieuw.'
-        })
-      };
+      return jsonResponse(400, {
+        error: 'Beveiligingscontrole mislukt. Vernieuw de pagina en probeer het opnieuw.'
+      });
     }
 
     // 6. Validate Brevo credentials before sending
@@ -188,11 +126,7 @@ exports.handler = async (event) => {
 
     if (!brevoApiKey) {
       console.error('BREVO_API_KEY is niet ingesteld in environment variables.');
-      return {
-        statusCode: 500,
-        headers,
-        body: JSON.stringify({ error: 'E-mailservice configuratie ontbreekt (BREVO_API_KEY).' })
-      };
+      return jsonResponse(500, { error: 'E-mailservice configuratie ontbreekt (BREVO_API_KEY).' });
     }
 
     // 7. Construct email payload
@@ -207,7 +141,8 @@ exports.handler = async (event) => {
       format,
       sets,
       message: message.trim(),
-      configLabel
+      configLabel,
+      newsletterOptIn
     };
 
     const artistHtml = getArtistEmailHtml(emailPayloadData, publicBookingEmail);
@@ -254,30 +189,44 @@ exports.handler = async (event) => {
 
     if (!brevoResponse.ok) {
       console.error('Brevo API Error:', resJson);
-      return {
-        statusCode: 500,
-        headers,
-        body: JSON.stringify({
-          error: 'Fout bij verzenden via e-mailservice.',
-          details: resJson
-        })
-      };
+      return jsonResponse(500, {
+        error: 'Fout bij verzenden via e-mailservice.',
+        details: resJson
+      });
     }
 
-    return {
-      statusCode: 200,
-      headers,
-      body: JSON.stringify({
-        success: true,
-        message: 'Aanvraag succesvol verstuurd en bevestiging gemaild.'
-      })
-    };
+    // 9. Optional non-blocking mailinglist sync when user checked the opt-in box
+    if (newsletterOptIn) {
+      const brevoListId = parseBrevoListId(process.env.BREVO_LIST_ID);
+      if (brevoListId) {
+        try {
+          const firstName = name.trim().split(/\s+/)[0] || '';
+          const organization = location && location.trim() !== 'Niet opgegeven' ? location.trim() : '';
+          const contactResult = await upsertBrevoContact({
+            apiKey: brevoApiKey,
+            listId: brevoListId,
+            email: email.trim(),
+            firstName,
+            organization,
+            source: 'boeking'
+          });
+          if (!contactResult.ok) {
+            console.error('Non-blocking Brevo contact sync failed for booking opt-in:', contactResult.details);
+          }
+        } catch (syncErr) {
+          console.error('Non-blocking Brevo contact sync error for booking opt-in:', syncErr.message);
+        }
+      } else {
+        console.warn('Booking newsletter opt-in requested, but BREVO_LIST_ID is not configured.');
+      }
+    }
+
+    return jsonResponse(200, {
+      success: true,
+      message: 'Aanvraag succesvol verstuurd en bevestiging gemaild.'
+    });
   } catch (err) {
     console.error('Server error in send-booking:', err);
-    return {
-      statusCode: 500,
-      headers,
-      body: JSON.stringify({ error: err.message || 'Onbekende fout' })
-    };
+    return jsonResponse(500, { error: err.message || 'Onbekende fout' });
   }
 };

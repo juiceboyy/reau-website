@@ -125,16 +125,27 @@ export function renderContact(container) {
             <textarea id="form-message" name="message" rows="4" placeholder="Vertel kort over de sfeer, het aantal gasten of eventuele verzoeknummers..." class="w-full px-4 py-3 rounded-xl border border-espresso/15 bg-canvas focus:bg-white text-espresso placeholder:text-espresso-muted/50 text-sm transition-all"></textarea>
           </div>
 
+          <div class="pt-1">
+            <label for="form-newsletter-opt-in" class="flex items-start gap-3 cursor-pointer select-none text-xs sm:text-sm text-espresso-muted leading-relaxed">
+              <input type="checkbox" id="form-newsletter-opt-in" name="newsletter_opt_in" class="mt-0.5 h-4 w-4 rounded border-espresso/25 text-terracotta accent-[#C86D51] shrink-0">
+              <span>Houd mij per seizoen op de hoogte van beschikbaarheid en nieuwe live formats van Reau (max. 4x per jaar, direct af te melden).</span>
+            </label>
+          </div>
+
           <!-- Cloudflare Turnstile Verification Widget Container (only takes space when active) -->
           <div id="turnstile-wrapper" class="hidden">
             <div id="turnstile-container"></div>
           </div>
 
-          <div>
+          <div class="space-y-3">
             <button id="form-submit-btn" type="submit" class="btn-terracotta w-full sm:w-auto px-10 py-4 rounded-full font-semibold text-sm uppercase tracking-wider shadow-lg flex items-center justify-center gap-2 transition-all">
               <span id="submit-btn-spinner" class="hidden w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
               <span id="submit-btn-text">Verstuur Aanvraag</span>
             </button>
+            <p class="text-[11px] text-espresso-muted">
+              Je gegevens worden alleen gebruikt voor je aanvraag (en seizoensupdates als je dat aanvinkt). Lees het
+              <a href="/privacy" class="underline underline-offset-2 hover:text-terracotta transition-colors">privacybeleid</a>.
+            </p>
           </div>
 
         </form>

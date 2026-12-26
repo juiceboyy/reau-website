@@ -35,3 +35,10 @@ Solo music artist website for **Reau** (Ro Halfhide).
   - Domeinauthenticatie: DKIM, DMARC en SPF records zijn geconfigureerd in DNS voor Brevo.
   - Inkomende e-mail forwarding: via ImprovMX MX-records worden alle mails naar `@reaumusic.nl` doorgestuurd naar `halfhide@gmail.com`.
 
+## B2B Mailinglist Architectuur (Reau Updates)
+- **Endpoint**: Aanmeldingen op `index.html` (`#updates`), `pers.html`, `/kaart` en `/updates` worden via `js/newsletter-form.js` gepost naar `/.netlify/functions/subscribe-newsletter` (`netlify/functions/subscribe-newsletter.js`).
+- **Boekingsformulier opt-in**: Het optionele vinkje (`newsletter_opt_in`, standaard uitgevinkt) in `js/components/contact.js` syncet non-blocking via `netlify/functions/utils/brevo-contacts.js` naar dezelfde Brevo-lijst (`BRON = boeking`) zonder dubbele welkomstmail.
+- **Brevo Contacts & Mail**: Contacten worden opgeslagen in `BREVO_LIST_ID` (attributen: `FIRSTNAME`, `ORGANISATIE`, `BRON`, `OPTIN_DATUM`). Nieuwe lijst-inschrijvingen via open formulieren krijgen een zakelijke welkomstmail namens `NEWSLETTER_SENDER_NAME <NEWSLETTER_SENDER_EMAIL>` (`Reau Updates <updates@reaumusic.nl>`) met `Reply-To: boekingen@reaumusic.nl`, en Ro ontvangt een interne melding op `NOTIFICATION_EMAIL`.
+- **Privacy & pagina's**: Clean redirects voor `/updates` (`updates/index.html`) en `/privacy` (`privacy.html`) staan in `netlify.toml`.
+- **Gedeelde utils**: `request-helpers.js`, `validation.js`, `rate-limiter.js`, `brevo-contacts.js` en `newsletter-email-templates.js`.
+

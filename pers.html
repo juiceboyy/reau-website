@@ -34,6 +34,9 @@
     }
   </script>
 
+  <!-- Cloudflare Turnstile Bot Protection -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+
   <!-- Custom Stylesheet & Favicons -->
   <link rel="stylesheet" href="css/styles.css">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
@@ -206,6 +209,43 @@
         </div>
       </section>
 
+      <!-- Section 3: Reau Updates (Seizoensupdates voor programmeurs & pers) -->
+      <section class="border-t border-espresso/10 pt-10" data-newsletter-scope>
+        <div class="bg-canvas-alt border border-espresso/10 rounded-3xl p-6 sm:p-8">
+          <div class="max-w-2xl mb-6">
+            <h2 class="font-serif text-2xl text-espresso">Seizoensupdates voor programmeurs &amp; pers</h2>
+            <p class="text-espresso-muted text-sm mt-1.5 leading-relaxed">
+              Maximaal vier keer per jaar een kort bericht met beschikbaarheid, nieuwe live formats en bijgewerkt persmateriaal.
+            </p>
+          </div>
+          <div data-newsletter-success class="hidden rounded-2xl bg-white border border-espresso/10 p-5">
+            <h3 class="font-serif text-lg text-espresso">Aanmelding verwerkt</h3>
+            <p data-newsletter-success-message class="text-xs sm:text-sm text-espresso-muted mt-1.5"></p>
+          </div>
+          <form data-newsletter-form data-source="perskit" data-turnstile-theme="light" class="space-y-4" novalidate>
+            <input type="hidden" name="source" value="perskit">
+            <div style="display: none !important; position: absolute; left: -9999px;" aria-hidden="true">
+              <input type="text" name="bot-field" tabindex="-1" autocomplete="off">
+              <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <input type="email" name="email" required placeholder="E-mailadres *" autocomplete="email" aria-label="E-mailadres" class="w-full px-4 py-3 rounded-xl border border-espresso/15 bg-white text-espresso placeholder:text-espresso-muted/50 text-sm">
+              <input type="text" name="first_name" placeholder="Voornaam (optioneel)" autocomplete="given-name" aria-label="Voornaam" class="w-full px-4 py-3 rounded-xl border border-espresso/15 bg-white text-espresso placeholder:text-espresso-muted/50 text-sm">
+              <input type="text" name="organization" placeholder="Organisatie / podium (optioneel)" autocomplete="organization" aria-label="Organisatie of podium" class="w-full px-4 py-3 rounded-xl border border-espresso/15 bg-white text-espresso placeholder:text-espresso-muted/50 text-sm">
+            </div>
+            <div data-turnstile-wrapper class="hidden"><div data-turnstile-container></div></div>
+            <p data-newsletter-error role="alert" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-2"></p>
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+              <button type="submit" data-submit-btn class="btn-terracotta px-7 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider inline-flex items-center justify-center gap-2 shrink-0">
+                <span data-submit-spinner class="hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                <span data-submit-text>Aanmelden</span>
+              </button>
+              <span class="text-xs text-espresso-muted">Direct af te melden. Bekijk het <a href="/privacy" class="underline underline-offset-2 hover:text-terracotta">privacybeleid</a>.</span>
+            </div>
+          </form>
+        </div>
+      </section>
+
     </div>
   </main>
 
@@ -215,11 +255,14 @@
       <p>&copy; <span id="current-year">2026</span> Reau (Ro Halfhide). Alle rechten voorbehouden.</p>
       <div class="flex items-center gap-6">
         <a href="index.html" class="hover:text-terracotta transition-colors">Home</a>
+        <a href="/updates" class="hover:text-terracotta transition-colors">Updates</a>
         <a href="index.html#contact" class="hover:text-terracotta transition-colors">Boekingen & Contact</a>
+        <a href="/privacy" class="hover:text-terracotta transition-colors">Privacy</a>
       </div>
     </div>
   </footer>
 
+  <script type="module" src="js/newsletter-page-init.js"></script>
   <script>
     const yearEl = document.getElementById('current-year');
     if (yearEl) {

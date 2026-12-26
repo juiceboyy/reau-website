@@ -201,6 +201,7 @@ export function initContactForm() {
         sets: durationText,
         gekozen_configuratie: configSummary,
         message: document.getElementById('form-message')?.value.trim() || '',
+        newsletter_opt_in: Boolean(document.getElementById('form-newsletter-opt-in')?.checked),
         bot_field: botFieldVal,
         website: websiteVal,
         turnstile_token: currentTurnstileToken,

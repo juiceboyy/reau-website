@@ -36,7 +36,9 @@
             }
         };
     </script>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
     <script type="module" src="/kaart/kaart.js"></script>
+    <script type="module" src="/js/newsletter-page-init.js"></script>
 </head>
 
 <body class="relative bg-[#0C0C0C] text-[#FDFBF7] font-sans antialiased selection:bg-[#C86D51] selection:text-white min-h-screen flex flex-col justify-between overflow-x-hidden">
@@ -223,6 +225,36 @@
                     </span>
                 </a>
 
+            </div>
+
+            <!-- 5. Compacte B2B Seizoensupdates kaart -->
+            <div class="rounded-2xl bg-white/[0.04] shadow-[0_0_0_1px_rgba(255,255,255,0.08)] p-4 space-y-3" data-newsletter-scope>
+                <div>
+                    <h2 class="text-sm font-medium text-white">Updates voor boekers &amp; events</h2>
+                    <p class="text-xs text-neutral-400 mt-0.5 leading-relaxed">Max. 4x per jaar beschikbaarheid en nieuwe live formats.</p>
+                </div>
+                <div data-newsletter-success class="hidden rounded-xl bg-white/[0.06] p-3 text-xs text-neutral-200 leading-relaxed">
+                    <span data-newsletter-success-message>Bedankt voor je aanmelding.</span>
+                </div>
+                <form data-newsletter-form data-source="kaart" data-turnstile-theme="dark" class="space-y-2.5" novalidate>
+                    <input type="hidden" name="source" value="kaart">
+                    <div style="display: none !important; position: absolute; left: -9999px;" aria-hidden="true">
+                        <input type="text" name="bot-field" tabindex="-1" autocomplete="off">
+                        <input type="text" name="website" tabindex="-1" autocomplete="off">
+                    </div>
+                    <input type="email" name="email" required placeholder="E-mailadres *" autocomplete="email" aria-label="E-mailadres" class="w-full px-3.5 py-2.5 rounded-xl bg-black/40 border border-white/10 text-white placeholder:text-neutral-500 text-xs focus:border-[#C86D51] focus:outline-none">
+                    <div class="grid grid-cols-2 gap-2">
+                        <input type="text" name="first_name" placeholder="Voornaam" autocomplete="given-name" aria-label="Voornaam" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-white placeholder:text-neutral-500 text-xs focus:border-[#C86D51] focus:outline-none">
+                        <input type="text" name="organization" placeholder="Organisatie" autocomplete="organization" aria-label="Organisatie" class="w-full px-3 py-2 rounded-xl bg-black/40 border border-white/10 text-white placeholder:text-neutral-500 text-xs focus:border-[#C86D51] focus:outline-none">
+                    </div>
+                    <div data-turnstile-wrapper class="hidden"><div data-turnstile-container></div></div>
+                    <p data-newsletter-error role="alert" class="hidden text-[11px] text-red-200 bg-red-950/60 border border-red-400/30 rounded-lg px-3 py-1.5"></p>
+                    <button type="submit" data-submit-btn class="w-full py-2.5 rounded-xl bg-[#C86D51] hover:bg-[#B35E43] text-white text-xs font-mono uppercase tracking-wider flex items-center justify-center gap-2 transition">
+                        <span data-submit-spinner class="hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                        <span data-submit-text>Aanmelden</span>
+                    </button>
+                    <p class="text-[11px] text-neutral-500 text-center">Geen spam, direct afmelden. <a href="/privacy" class="underline hover:text-neutral-300">Privacy</a></p>
+                </form>
             </div>
 
             <!-- Direct Contact Footer Strip -->

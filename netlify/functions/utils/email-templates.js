@@ -21,7 +21,8 @@ function getArtistEmailHtml(data, artistEmail) {
     event_date = 'Nader te bepalen',
     location = 'Niet opgegeven',
     configLabel,
-    message = ''
+    message = '',
+    newsletterOptIn = false
   } = data;
 
   const formattedDate = new Date().toLocaleDateString('nl-NL', {
@@ -31,6 +32,13 @@ function getArtistEmailHtml(data, artistEmail) {
     hour: '2-digit',
     minute: '2-digit'
   });
+
+  const newsletterRow = newsletterOptIn
+    ? `<tr style="border-bottom: 1px solid #EAE1D2;">
+          <td style="padding: 10px 0; font-weight: bold; color: #6B6059;">Reau Updates (mailinglist):</td>
+          <td style="padding: 10px 0; color: #251D1A; font-weight: 600;">Aangemeld</td>
+        </tr>`
+    : '';
 
   return `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #FDFBF7; padding: 24px; border-radius: 12px; color: #251D1A; border: 1px solid #EAE1D2;">
@@ -64,6 +72,7 @@ function getArtistEmailHtml(data, artistEmail) {
           <td style="padding: 10px 0; font-weight: bold; color: #6B6059;">Configuratie:</td>
           <td style="padding: 10px 0; color: #251D1A;">${escapeHtml(configLabel)}</td>
         </tr>
+        ${newsletterRow}
       </table>
 
       <div style="background-color: #FFFFFF; padding: 16px; border-radius: 8px; border: 1px solid #EAE1D2; margin-bottom: 20px;">
@@ -86,8 +95,15 @@ function getClientEmailHtml(data, publicEmail = 'boekingen@reaumusic.nl') {
     event_date = 'Nader te bepalen',
     location = 'Niet opgegeven',
     configLabel,
-    message = ''
+    message = '',
+    newsletterOptIn = false
   } = data;
+
+  const newsletterNote = newsletterOptIn
+    ? `<p style="font-size: 13px; line-height: 1.6; color: #6B6059; margin-bottom: 20px; background-color: #F5EFE6; padding: 12px 16px; border-radius: 8px;">
+        Je bent daarnaast aangemeld voor de seizoensupdates van Reau. Afmelden kan op elk moment.
+      </p>`
+    : '';
 
   return `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; background-color: #FDFBF7; padding: 28px; border-radius: 12px; color: #251D1A; border: 1px solid #EAE1D2;">
@@ -113,6 +129,8 @@ function getClientEmailHtml(data, publicEmail = 'boekingen@reaumusic.nl') {
           ${message ? `<li><strong>Aanvullende wensen:</strong> ${escapeHtml(message)}</li>` : ''}
         </ul>
       </div>
+
+      ${newsletterNote}
 
       <p style="font-size: 14px; line-height: 1.6; color: #403833; margin-bottom: 20px;">
         Ik neem zo snel mogelijk (meestal binnen 24 tot 48 uur) persoonlijk contact met je op voor de beschikbaarheid en een passend voorstel op maat.
