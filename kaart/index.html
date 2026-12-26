@@ -65,12 +65,12 @@
     </header>
 
     <!-- Frosted Glass Smartlink Container -->
-    <main class="relative z-10 max-w-md mx-auto w-full px-4 py-6 sm:py-10 flex-1">
-        <div class="bg-[#141414]/75 backdrop-blur-2xl rounded-3xl shadow-[0_0_0_1px_rgba(255,255,255,0.12)] p-5 sm:p-7 space-y-6">
+    <main class="relative z-10 max-w-md mx-auto w-full px-4 py-4 sm:py-8 flex-1">
+        <div class="bg-[#141414]/75 backdrop-blur-2xl rounded-3xl shadow-[0_0_0_1px_rgba(255,255,255,0.12)] p-4 sm:p-6 space-y-5">
 
             <!-- 1. Scherpe Fotokaart Cover Header (1:1 Herkenbaarheid met de kaart) -->
-            <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden shadow-[0_0_0_1px_rgba(255,255,255,0.15)] bg-black/40">
-                <img src="/assets/images/fotokaart-reau.jpg" alt="Reau - Ro Halfhide" class="w-full h-full object-cover object-top">
+            <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden shadow-[0_0_0_1px_rgba(255,255,255,0.15)] bg-black/40">
+                <img src="/assets/images/fotokaart-reau.jpg" alt="Reau - Ro Halfhide" class="w-full h-full object-cover object-[50%_14%]">
                 <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-transparent via-40% to-transparent pointer-events-none"></div>
             </div>
 
@@ -105,7 +105,39 @@
                 </div>
             </div>
 
-            <!-- 2. Live Video Preview (Draait direct geluidloos zoals op main website) -->
+            <!-- 2. Meer van Ro (Direct boven de fold, 2 compacte tegels naast elkaar) -->
+            <div class="space-y-2">
+                <h2 class="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-400 text-center">Meer van Ro</h2>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <a href="https://rohalfhide.com/producer/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="flex flex-col justify-between gap-2 p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] shadow-[0_0_0_1px_rgba(255,255,255,0.08)] hover:shadow-[0_0_0_1px_rgba(255,255,255,0.16)] transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                        <div class="flex items-center justify-between">
+                            <i data-lucide="sliders-horizontal" class="w-4 h-4 text-[#C86D51]"></i>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-neutral-500 group-hover:text-white transition"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-medium text-white text-xs sm:text-sm leading-snug">Producing &amp; Songwriting</div>
+                            <div class="text-[11px] text-neutral-400 truncate mt-0.5">rohalfhide.com</div>
+                        </div>
+                    </a>
+
+                    <a href="https://wimpieendedominos.nl/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="flex flex-col justify-between gap-2 p-3 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] shadow-[0_0_0_1px_rgba(255,255,255,0.08)] hover:shadow-[0_0_0_1px_rgba(255,255,255,0.16)] transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                        <div class="flex items-center justify-between">
+                            <i data-lucide="music" class="w-4 h-4 text-[#C86D51]"></i>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-neutral-500 group-hover:text-white transition"></i>
+                        </div>
+                        <div class="text-left">
+                            <div class="font-medium text-white text-xs sm:text-sm leading-snug">Dagbesteding</div>
+                            <div class="text-[11px] text-neutral-400 truncate mt-0.5">Wimpie en de Domino's</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. Live Video Preview (Draait direct geluidloos zoals op main website) -->
             <div class="space-y-2 pt-1">
                 <div id="video-preview-trigger"
                      role="button"
@@ -135,7 +167,7 @@
                 </p>
             </div>
 
-            <!-- 3. De Doelgerichte Actieknoppen (Mobiel-eerst) -->
+            <!-- 4. De Doelgerichte Actieknoppen (Mobiel-eerst) -->
             <div class="space-y-2.5 pt-1">
 
                 <!-- 1. Direct contact via WhatsApp -->
@@ -191,43 +223,6 @@
                     </span>
                 </a>
 
-            </div>
-
-            <!-- 4. Meer van Ro -->
-            <div class="pt-4 shadow-[0_-1px_0_0_rgba(255,255,255,0.08)] space-y-2.5">
-                <h2 class="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-400 px-1">Meer van Ro</h2>
-
-                <!-- Producing & Songwriting -->
-                <a href="https://rohalfhide.com/producer/"
-                   target="_blank" rel="noopener noreferrer"
-                   class="flex items-center justify-between p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] shadow-[0_0_0_1px_rgba(255,255,255,0.06)] hover:shadow-[0_0_0_1px_rgba(255,255,255,0.14)] transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-                    <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-xl bg-white/[0.08] text-white flex items-center justify-center shrink-0 shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
-                            <i data-lucide="sliders-horizontal" class="w-5 h-5 text-[#C86D51]"></i>
-                        </div>
-                        <div class="text-left">
-                            <div class="font-medium text-white text-sm">Producing &amp; Songwriting</div>
-                            <div class="text-xs text-neutral-400 font-normal">rohalfhide.com/producer</div>
-                        </div>
-                    </div>
-                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-neutral-400 group-hover:text-white transition shrink-0"></i>
-                </a>
-
-                <!-- Dagbesteding -->
-                <a href="https://wimpieendedominos.nl/"
-                   target="_blank" rel="noopener noreferrer"
-                   class="flex items-center justify-between p-3.5 rounded-2xl bg-white/[0.04] hover:bg-white/[0.08] shadow-[0_0_0_1px_rgba(255,255,255,0.06)] hover:shadow-[0_0_0_1px_rgba(255,255,255,0.14)] transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
-                    <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-xl bg-white/[0.08] text-white flex items-center justify-center shrink-0 shadow-[0_0_0_1px_rgba(255,255,255,0.08)]">
-                            <i data-lucide="music" class="w-5 h-5 text-[#C86D51]"></i>
-                        </div>
-                        <div class="text-left">
-                            <div class="font-medium text-white text-sm">Dagbesteding</div>
-                            <div class="text-xs text-neutral-400 font-normal">Wimpie en de Domino's &bull; wimpieendedominos.nl</div>
-                        </div>
-                    </div>
-                    <i data-lucide="arrow-up-right" class="w-4 h-4 text-neutral-400 group-hover:text-white transition shrink-0"></i>
-                </a>
             </div>
 
             <!-- Direct Contact Footer Strip -->
